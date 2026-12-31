@@ -1,0 +1,12 @@
+[Unit]
+Description=Record an RHCSA practice heartbeat
+After=local-fs.target
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ExecStart=/usr/bin/echo study-heartbeat

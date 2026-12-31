@@ -1,0 +1,1 @@
+/srv/export 192.168.77.11(ro,sync,root_squash,no_subtree_check)

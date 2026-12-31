@@ -1,0 +1,13 @@
+[lab-baseos]
+name=Study DVD BaseOS
+baseurl=file:///mnt/rhel/BaseOS
+enabled=0
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release
+
+[lab-appstream]
+name=Study DVD AppStream
+baseurl=file:///mnt/rhel/AppStream
+enabled=0
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release

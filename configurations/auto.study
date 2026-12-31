@@ -1,0 +1,1 @@
+manual -fstype=nfs,vers=4,ro,nodev,nosuid node2.lab.test:/srv/export

@@ -1,0 +1,11 @@
+[Unit]
+Description=Schedule a heartbeat each minute
+
+[Timer]
+OnCalendar=*-*-* *:*:00
+Persistent=true
+AccuracySec=1s
+Unit=lab-pulse.service
+
+[Install]
+WantedBy=timers.target
