@@ -1,0 +1,12 @@
+import fs from "node:fs";
+import { JSDOM } from "jsdom";
+const dom = new JSDOM("<!doctype html><html><body></body></html>");
+globalThis.window = dom.window;
+globalThis.document = dom.window.document;
+const {default: mermaid} = await import("mermaid");
+mermaid.initialize({startOnLoad:false, securityLevel:"strict"});
+const source = fs.readFileSync("architecture-diagrams/README.md","utf8");
+const blocks = Array.from(source.matchAll(/```mermaid\n([\s\S]*?)\n```/g));
+if (blocks.length !== 9) throw Error("Expected nine architecture diagrams");
+for (const [,diagram] of blocks) await mermaid.parse(diagram);
+console.log("PASS", blocks.length, "Mermaid diagrams");
