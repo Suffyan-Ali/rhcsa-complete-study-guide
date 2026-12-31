@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="312" viewBox="0 0 1280 312" role="img" aria-labelledby="title desc">
+<title id="title">RHCSA Complete Study Guide</title>
+<desc id="desc">Suffyan Ali. EX200 on Red Hat Enterprise Linux 10. Stacked application, kernel and hardware layers.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2=".35"><stop stop-color="#0b1727"/><stop offset="1" stop-color="#173251"/></linearGradient>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#96d8ee" opacity=".19"/></pattern>
+</defs>
+<rect width="1280" height="312" rx="16" fill="url(#bg)"/>
+<rect x="768" width="490" height="312" fill="url(#grid)"/>
+<path d="M54 53h44" stroke="#ff6467" stroke-width="5"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="114" y="59" font-size="18" letter-spacing="3" fill="#a8dbe8">EX200   /   RHEL 10</text>
+<text x="50" y="142" fill="#fff" font-size="65" font-weight="bold">RHCSA</text>
+<text x="52" y="204" fill="#fff" font-size="46" font-weight="bold">Complete Study Guide</text>
+<text x="55" y="266" fill="#c5d8e8" font-size="21">Suffyan Ali   /   Linux system administration</text>
+<g transform="translate(801 47)" font-size="18" letter-spacing="2" font-weight="bold">
+<g fill="#0b192d" stroke="#709db7" stroke-width="2"><rect y="158" width="382" height="60" rx="8"/><rect y="79" width="382" height="60" rx="8"/><rect width="382" height="60" rx="8"/></g>
+<path d="M38 60v19m0 60v19" stroke="#accfe6" stroke-width="3"/>
+<g fill="#8be5da"><circle cx="38" cy="30" r="7"/><circle cx="38" cy="188" r="7"/></g><circle cx="38" cy="109" r="7" fill="#ff6467"/>
+<g fill="#edf9ff"><text x="72" y="37">USER SPACE</text><text x="72" y="116">LINUX KERNEL</text><text x="72" y="195">HARDWARE</text></g>
+</g></g></svg>
