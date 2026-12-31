@@ -1,0 +1,42 @@
+name: Validate study guide
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  course:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Check out course
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check links, course coverage, syntax and configuration invariants
+        run: python3 scripts/validate.py
+      - name: Check scripts and unit files
+        run: |
+          for file in scripts/*.sh; do bash -n "$file"; done
+          shellcheck scripts/*.sh
+          systemd-analyze verify configurations/lab-pulse.{service,timer}
+          bash scripts/smoke.sh
+      - name: Lint Markdown and parse Mermaid
+        run: |
+          dir=$(mktemp -d)
+          npm install --prefix "$dir" --ignore-scripts --no-fund --no-audit markdownlint-cli2@0.18.1 mermaid@11.12.2 jsdom@26.1.0
+          "$dir/node_modules/.bin/markdownlint-cli2" "**/*.md"
+          cp scripts/diagrams.mjs "$dir/"
+          node "$dir/diagrams.mjs"
+      - name: Run isolated user-space checks on Red Hat UBI 10
+        run: |
+          image=registry.access.redhat.com/ubi10/ubi:latest
+          docker pull "$image"
+          docker image inspect --format '{{index .RepoDigests 0}}' "$image"
+          docker run --rm --network none --cap-drop ALL --read-only \
+            --security-opt no-new-privileges --tmpfs /tmp:rw,nosuid,nodev,noexec \
+            --user 1000:1000 -v "$PWD:/course:ro" -w /course "$image" /bin/bash scripts/smoke.sh
